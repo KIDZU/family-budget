@@ -1,0 +1,122 @@
+* { box-sizing: border-box; }
+
+body {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.layout { display: flex; min-height: 100vh; }
+
+/* Сайдбар */
+.sidebar {
+  width: 260px;
+  background-color: #1e293b;
+  color: #f1f5f9;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.logo { color: #60a5fa; font-size: 1.5rem; text-align: center; margin: 0; }
+.profile-box { background: #334155; padding: 12px; border-radius: 10px; display: flex; align-items: center; gap: 10px; }
+.profile-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: #3b82f6; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: bold; font-size: 1.2rem;
+}
+.profile-name { font-weight: 600; }
+.profile-role { font-size: 12px; color: #94a3b8; }
+.family-code {
+  background: #334155;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #cbd5e1;
+  text-align: center;
+}
+.btn-csv, .btn-logout { width: 100%; margin: 0; }
+.btn-logout { background-color: #ef4444; }
+.btn-logout:hover { background-color: #b91c1c; }
+
+/* Основная часть */
+.content { flex: 1; padding: 30px 40px; max-width: 1100px; }
+.tabs { display: flex; gap: 10px; margin-bottom: 25px; }
+.tab { background: #e2e8f0; color: #1e293b; }
+.tab.active { background: #3b82f6; color: #fff; }
+
+/* Карточки */
+.cards { display: flex; gap: 15px; margin-bottom: 20px; }
+.card {
+  flex: 1; padding: 20px; border-radius: 12px;
+  color: #fff; font-size: 1.2rem; font-weight: bold; text-align: center;
+}
+.card.income { background: #10b981; }
+.card.expense { background: #ef4444; }
+.card.balance { background: #3b82f6; }
+
+/* Кнопки */
+button {
+  background-color: #3b82f6; color: #fff;
+  border: none; padding: 9px 18px; border-radius: 6px;
+  cursor: pointer; margin: 4px; font-size: 14px;
+  transition: background 0.2s;
+}
+button:hover { background-color: #1e40af; }
+.btn-cancel { background-color: #64748b; }
+.btn-cancel:hover { background-color: #475569; }
+
+/* Поля ввода */
+input, select {
+  padding: 9px 12px; margin: 4px;
+  border: 1px solid #cbd5e1; border-radius: 6px;
+  background: #fff; color: #1e293b; font-size: 14px;
+}
+input:focus, select:focus {
+  outline: none; border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* Списки */
+ul { list-style: none; padding: 0; }
+li, .tx-row, .limit-row, .member-row {
+  background: #fff; margin: 8px 0; padding: 12px 16px;
+  border-radius: 8px; display: flex; justify-content: space-between;
+  align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border: 1px solid #e2e8f0;
+}
+
+/* Прогресс-бар */
+.progress-bar { width: 200px; height: 14px; background: #e2e8f0; border-radius: 7px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #1e40af); }
+
+/* Модалка */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5); display: flex;
+  align-items: center; justify-content: center; z-index: 1000;
+}
+.modal {
+  background: #fff; padding: 25px; border-radius: 12px;
+  min-width: 320px; display: flex; flex-direction: column; gap: 10px;
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; }
+
+/* Экран входа */
+.login-page {
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.auth-title {
+  color: #1e40af; /* Тёмно-синий, контрастный */
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
