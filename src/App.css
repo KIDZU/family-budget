@@ -120,3 +120,47 @@ li, .tx-row, .limit-row, .member-row {
   font-size: 1.8rem;
   margin-bottom: 20px;
 }
+
+.auth-tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.auth-tab {
+  background: #e2e8f0;
+  color: #1e293b;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  font-size: 16px;
+}
+.auth-tab.active {
+  background: #3b82f6;
+  color: #fff;
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+.auth-form label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+  color: #1e293b;
+}
+.auth-form input,
+.auth-form select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+}
+.auth-form button {
+  margin-top: 15px;
+  padding: 10px;
+  font-size: 16px;
+}

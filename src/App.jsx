@@ -23,6 +23,7 @@ function App() {
   const [regName, setRegName] = useState('');
   const [regRole, setRegRole] = useState('Отец');
   const [regFamily, setRegFamily] = useState('');
+  const [authMode, setAuthMode] = useState('login'); // 'login' | 'register'
 
   const [transactions, setTransactions] = useState([]);
   const [members, setMembers] = useState([]);
@@ -77,14 +78,22 @@ function App() {
   }, [user]);
 
   const register = async () => {
-    if (!regName || !regFamily) {
-      alert('Введите имя и код семьи');
+    if (!email || !pass) {
+      alert('Введите email и пароль');
+      return;
+    }
+    if (!regName.trim()) {
+      alert('Введите имя (например, Михаил)');
+      return;
+    }
+    if (!regFamily.trim()) {
+      alert('Введите код семьи (например, ivanov-2024)');
       return;
     }
     try {
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
       await setDoc(doc(db, 'users', cred.user.uid), {
-        name: regName,
+        name: regName.trim(),
         role: regRole,
         familyId: regFamily.trim().toLowerCase(),
         email: email
@@ -95,6 +104,10 @@ function App() {
   };
 
   const login = async () => {
+    if (!email || !pass) {
+      alert('Введите email и пароль');
+      return;
+    }
     try {
       await signInWithEmailAndPassword(auth, email, pass);
     } catch (e) {
@@ -158,23 +171,85 @@ function App() {
   if (!user) {
     return (
       <div className="login-page">
-        <h2 className="auth-title">Вход / Регистрация</h2>
-        <input placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} /><br/><br/>
-        <input type="password" placeholder="Пароль" value={pass} onChange={e => setPass(e.target.value)} /><br/><br/>
-        <hr/>
-        <h3>Регистрация</h3>
-        <input placeholder="Ваше имя (например, Папа)" value={regName} onChange={e => setRegName(e.target.value)} /><br/><br/>
-        <select value={regRole} onChange={e => setRegRole(e.target.value)}>
-          <option>Отец</option>
-          <option>Мать</option>
-          <option>Сын</option>
-          <option>Дочь</option>
-          <option>Дедушка</option>
-          <option>Бабушка</option>
-        </select><br/><br/>
-        <input placeholder="Код семьи (например, ivanov-2024)" value={regFamily} onChange={e => setRegFamily(e.target.value)} /><br/><br/>
-        <button onClick={login}>Войти</button>{' '}
-        <button onClick={register}>Зарегистрироваться</button>
+        <h2 className="auth-title">Бюджет семьи</h2>
+
+        <div className="auth-tabs">
+          <button
+            className={authMode === 'login' ? 'auth-tab active' : 'auth-tab'}
+            onClick={() => setAuthMode('login')}
+          >
+            Вход
+          </button>
+          <button
+            className={authMode === 'register' ? 'auth-tab active' : 'auth-tab'}
+            onClick={() => setAuthMode('register')}
+          >
+            Регистрация
+          </button>
+        </div>
+
+        {authMode === 'login' && (
+          <div className="auth-form">
+            <label>Email</label>
+            <input
+              type="email"
+              placeholder="example@mail.ru"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+            />
+            <label>Пароль</label>
+            <input
+              type="password"
+              placeholder="••••••"
+              value={pass}
+              onChange={e => setPass(e.target.value)}
+            />
+            <button onClick={login}>Войти</button>
+          </div>
+        )}
+
+        {authMode === 'register' && (
+          <div className="auth-form">
+            <label>Email</label>
+            <input
+              type="email"
+              placeholder="example@mail.ru"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+            />
+            <label>Пароль</label>
+            <input
+              type="password"
+              placeholder="Минимум 6 символов"
+              value={pass}
+              onChange={e => setPass(e.target.value)}
+            />
+            <label>Ваше имя</label>
+            <input
+              type="text"
+              placeholder="Михаил"
+              value={regName}
+              onChange={e => setRegName(e.target.value)}
+            />
+            <label>Кто вы в семье?</label>
+            <select value={regRole} onChange={e => setRegRole(e.target.value)}>
+              <option>Отец</option>
+              <option>Мать</option>
+              <option>Сын</option>
+              <option>Дочь</option>
+              <option>Дедушка</option>
+              <option>Бабушка</option>
+            </select>
+            <label>Код семьи</label>
+            <input
+              type="text"
+              placeholder="ivanov-2024"
+              value={regFamily}
+              onChange={e => setRegFamily(e.target.value)}
+            />
+            <button onClick={register}>Зарегистрироваться</button>
+          </div>
+        )}
       </div>
     );
   }
